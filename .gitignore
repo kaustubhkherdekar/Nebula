@@ -13,6 +13,7 @@ __pycache__/
 # Generated OCR/pipeline outputs (keep folders, ignore generated files)
 outputs/baseline/*
 outputs/preprocessed/*
+outputs/evaluation_report.json
 !outputs/baseline/.gitkeep
 !outputs/preprocessed/.gitkeep
 

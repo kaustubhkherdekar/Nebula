@@ -5,11 +5,11 @@ A modular, open-source Python pipeline that reads printed/scanned receipt images
 
 ## Current Status (Week 1)
 - [x] Task 1: Project initialization, virtual environment, dependencies, JSON schema
-- [ ] Task 2: Dataset preparation (3–5 starter fictional receipts → 20+ labelled samples)
-- [ ] Task 3: Baseline OCR & field extraction (no preprocessing)
-- [ ] Task 4: OpenCV preprocessing module
-- [ ] Task 5: Evaluation module (baseline vs preprocessed)
-- [ ] Task 6: Integrated pipeline & testing
+- [x] Task 2: Dataset preparation (3–5 starter fictional receipts → 20+ labelled samples)
+- [x] Task 3: Baseline OCR & field extraction (no preprocessing)
+- [x] Task 4: OpenCV preprocessing module
+- [x] Task 5: Evaluation module (baseline vs preprocessed)
+- [x] Task 6: Integrated pipeline & testing
 
 ## Prerequisites (External Tools)
 1. **Python 3.11+** — `python --version`
@@ -52,6 +52,41 @@ Nebula/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+```
+
+## Usage
+
+### Run Baseline OCR (Task 3 — no preprocessing)
+```powershell
+.\.venv\Scripts\python.exe -m src.baseline
+```
+Outputs are written to `outputs/baseline/` as `<receipt_id>_raw.txt` and `<receipt_id>.json` (ignored by Git).
+
+### Run Preprocessed OCR (Task 4 — OpenCV + Tesseract)
+```powershell
+.\.venv\Scripts\python.exe -m src.preprocessed_pipeline
+```
+Outputs are written to `outputs/preprocessed/` as `<receipt_id>_preprocessed.png`, `<receipt_id>_raw.txt`, and `<receipt_id>.json` (ignored by Git).
+
+### Run Evaluation (Task 5 — baseline vs preprocessed)
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluate
+```
+Prints a comparison table and saves `outputs/evaluation_report.json` (ignored by Git).
+
+### Run Full Integrated Pipeline (Task 6 — baseline + preprocessed + evaluation)
+```powershell
+.\.venv\Scripts\python.exe -m src.pipeline
+```
+
+Run on a single receipt image:
+```powershell
+.\.venv\Scripts\python.exe -m src.pipeline --image dataset/images/receipt_002.png
+```
+
+### Run Automated Tests (`pytest`)
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
 ## Important Rules

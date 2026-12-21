@@ -1,0 +1,40 @@
+{
+  "merchant_name": "GreenBasket Mart",
+  "store_address": "220 Park Street, Pune",
+  "contact_info": "support@greenbasket.example",
+  "receipt_number": "GB-88412",
+  "date": "2026-11-25",
+  "time": "18:15:30",
+  "items": [
+    {
+      "name": "Organic Apples",
+      "quantity": 1.5,
+      "unit_price": 160.0,
+      "amount": 240.0
+    },
+    {
+      "name": "Whole Wheat Bread",
+      "quantity": 2,
+      "unit_price": 45.0,
+      "amount": 90.0
+    },
+    {
+      "name": "Fresh Milk 1L",
+      "quantity": 3,
+      "unit_price": 62.0,
+      "amount": 186.0
+    },
+    {
+      "name": "Basmati Rice 1kg",
+      "quantity": 0.5,
+      "unit_price": 140.0,
+      "amount": 70.0
+    }
+  ],
+  "subtotal": 586.0,
+  "discount": 36.0,
+  "tax": 27.5,
+  "total": 577.5,
+  "payment_method": "UPI",
+  "currency": "INR"
+}

@@ -1,0 +1,28 @@
+{
+  "merchant_name": "Corner Bookshop",
+  "store_address": null,
+  "contact_info": null,
+  "receipt_number": "CB-0091",
+  "date": "2026-12-03",
+  "time": null,
+  "items": [
+    {
+      "name": "Python Field Guide",
+      "quantity": 1,
+      "unit_price": 28.5,
+      "amount": 28.5
+    },
+    {
+      "name": "Spiral Notebook",
+      "quantity": 3,
+      "unit_price": 4.0,
+      "amount": 12.0
+    }
+  ],
+  "subtotal": 40.5,
+  "discount": null,
+  "tax": 3.24,
+  "total": 43.74,
+  "payment_method": "Cash",
+  "currency": "USD"
+}

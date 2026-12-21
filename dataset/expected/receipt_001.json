@@ -1,0 +1,34 @@
+{
+  "merchant_name": "Sunrise Cafe",
+  "store_address": "14 MG Road, Bengaluru",
+  "contact_info": "+91 80 5550 1234",
+  "receipt_number": "SC-2026-0142",
+  "date": "2026-11-18",
+  "time": "09:42",
+  "items": [
+    {
+      "name": "Cappuccino",
+      "quantity": 2,
+      "unit_price": 140.0,
+      "amount": 280.0
+    },
+    {
+      "name": "Veg Sandwich",
+      "quantity": 1,
+      "unit_price": 180.0,
+      "amount": 180.0
+    },
+    {
+      "name": "Blueberry Muffin",
+      "quantity": 2,
+      "unit_price": 95.0,
+      "amount": 190.0
+    }
+  ],
+  "subtotal": 650.0,
+  "discount": null,
+  "tax": 32.5,
+  "total": 682.5,
+  "payment_method": "Card",
+  "currency": "INR"
+}
