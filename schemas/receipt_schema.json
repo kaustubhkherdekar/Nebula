@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nebula.local/schemas/receipt_schema.json",
+  "title": "ReceiptData",
+  "description": "Shared structured JSON contract for extracted and ground-truth receipt data in NEBULA. Missing or unreadable fields must be null rather than invented.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "merchant_name",
+    "store_address",
+    "contact_info",
+    "receipt_number",
+    "date",
+    "time",
+    "items",
+    "subtotal",
+    "discount",
+    "tax",
+    "total",
+    "payment_method",
+    "currency"
+  ],
+  "properties": {
+    "merchant_name": {
+      "type": ["string", "null"],
+      "description": "Store or merchant name as printed on the receipt."
+    },
+    "store_address": {
+      "type": ["string", "null"],
+      "description": "Store street/city address if printed."
+    },
+    "contact_info": {
+      "type": ["string", "null"],
+      "description": "Phone number, email, or website if printed."
+    },
+    "receipt_number": {
+      "type": ["string", "null"],
+      "description": "Receipt number, invoice number, or transaction ID."
+    },
+    "date": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Transaction date normalized to ISO format YYYY-MM-DD."
+    },
+    "time": {
+      "type": ["string", "null"],
+      "description": "Transaction time (e.g., HH:MM or HH:MM:SS) if printed."
+    },
+    "items": {
+      "type": "array",
+      "description": "Line items listed on the receipt. Empty array if none were found.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "quantity", "unit_price", "amount"],
+        "properties": {
+          "name": {
+            "type": ["string", "null"],
+            "description": "Item description or product name."
+          },
+          "quantity": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "Item quantity (supports decimals for weighted items like 0.5 kg)."
+          },
+          "unit_price": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "Price per single unit, if shown."
+          },
+          "amount": {
+            "type": ["number", "null"],
+            "description": "Line total amount for this item."
+          }
+        }
+      }
+    },
+    "subtotal": {
+      "type": ["number", "null"],
+      "description": "Sum before tax and/or discount, if printed."
+    },
+    "discount": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Total discount amount as a positive number, if printed."
+    },
+    "tax": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Total tax/GST amount, if printed."
+    },
+    "total": {
+      "type": ["number", "null"],
+      "description": "Final payable total printed on the receipt."
+    },
+    "payment_method": {
+      "type": ["string", "null"],
+      "description": "Payment mode such as Cash, Card, UPI, etc., if printed."
+    },
+    "currency": {
+      "type": ["string", "null"],
+      "description": "Currency symbol or ISO code (e.g., INR, USD) if identifiable."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Core Week 1 dependencies for NEBULA
+# Keep this list minimal — add libraries only when a module needs them.
+
+opencv-python>=4.8.0   # Image loading & preprocessing (grayscale, threshold, denoise, deskew)
+pytesseract>=0.3.10    # Python wrapper that calls the Tesseract OCR program
+Pillow>=10.0.0         # Image format handling (also required by pytesseract)
+pydantic>=2.0.0        # Structured data models & schema validation
+pytest>=7.4.0          # Automated testing framework
