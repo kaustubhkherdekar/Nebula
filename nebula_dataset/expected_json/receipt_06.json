@@ -1,0 +1,13 @@
+{
+  "source": "SROIE",
+  "source_row_id": 387,
+  "category": "difficult",
+  "entities": {
+    "company": "99 SPEED MART S/B",
+    "date": "03-02-16",
+    "address": "LOT P.T. 33198, BATU 4 JALAN KAPAR, MUKIM KAPAR 42100 KLANG, SELANGOR 1320-TMN BATU",
+    "total": "82.80"
+  },
+  "words": "['99 SPEED MART S/B (519537-X)' 'LOT P.T. 33198' 'JALAN KAPAR'\n '42100 KLANG' '1320-TMN BATU' 'GST ID. NO : 000181747712'\n 'INVOICE NO : 17566/102/T0280' '08:25PM' '559843' '03-02-16'\n '2838 YONGCHUN LOKAM MANDARI' 'RM82.80 Z' '@6 X RM 13.80'\n 'TOTAL SALES (INCLUSIVE GST) RM' 'CREDIT RM' 'CHANGE RM' '.00'\n 'GST SUMMARY' 'Z = 0%' 'AMOUNT(RM)' '82.80' 'TAX(RM)' '.00'\n 'THANK YOU. PLEASE COME AGAIN' 'KEEP THE INVOICE FOR APPLICABLE RETURNS'\n '82.80' '82.80']",
+  "bboxes": "[array([181, 348, 679, 387]) array([233, 395, 628, 439])\n array([214, 445, 646, 489]) array([252, 494, 633, 541])\n array([322, 546, 568, 586]) array([213, 595, 669, 635])\n array([206, 693, 705, 739]) array([ 95, 795, 224, 836])\n array([395, 799, 508, 835]) array([662, 798, 809, 837])\n array([ 92, 893, 587, 935]) array([641, 897, 810, 935])\n array([132, 946, 363, 987]) array([  89, 1045,  633, 1087])\n array([ 457, 1094,  632, 1138]) array([ 465, 1144,  631, 1184])\n array([ 710, 1151,  772, 1186]) array([  93, 1243,  294, 1289])\n array([  94, 1298,  208, 1331]) array([ 374, 1246,  558, 1284])\n array([ 466, 1296,  558, 1332]) array([ 662, 1246,  785, 1286])\n array([ 728, 1298,  792, 1338]) array([ 180, 1445,  692, 1489])\n array([  91, 1495,  788, 1539]) array([ 679, 1050,  771, 1086])\n array([ 678, 1098,  770, 1135])]"
+}

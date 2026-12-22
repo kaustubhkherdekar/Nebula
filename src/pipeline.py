@@ -136,6 +136,12 @@ def main() -> None:
         help="Directory containing input receipt images.",
     )
     parser.add_argument(
+        "--expected-dir",
+        type=Path,
+        default=DEFAULT_EXPECTED_DIR,
+        help="Directory containing ground-truth expected JSON files.",
+    )
+    parser.add_argument(
         "--skip-baseline",
         action="store_true",
         help="Skip running the naive baseline OCR step.",
@@ -143,7 +149,7 @@ def main() -> None:
     parser.add_argument(
         "--skip-eval",
         action="store_true",
-        help="Skip comparison against dataset/expected/ JSONs.",
+        help="Skip comparison against nebula_dataset/expected_json/ JSONs.",
     )
     args = parser.parse_args()
 
@@ -152,6 +158,7 @@ def main() -> None:
     else:
         run_full_pipeline(
             images_dir=args.images_dir,
+            expected_dir=args.expected_dir,
             skip_baseline=args.skip_baseline,
             skip_eval=args.skip_eval,
         )

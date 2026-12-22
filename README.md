@@ -39,9 +39,9 @@ pip install -r requirements.txt
 
 ```text
 Nebula/
-├── dataset/
-│   ├── images/          # Original receipt images (never modify)
-│   └── expected/        # Manually verified ground-truth JSON files
+├── nebula_dataset/
+│   ├── images/          # Original SROIE receipt images (never modify)
+│   └── expected_json/   # Ground-truth SROIE JSON files (clean / difficult / modified)
 ├── schemas/
 │   └── receipt_schema.json   # Shared JSON schema contract
 ├── src/                 # Processing modules (added task by task)
@@ -81,7 +81,7 @@ Prints a comparison table and saves `outputs/evaluation_report.json` (ignored by
 
 Run on a single receipt image:
 ```powershell
-.\.venv\Scripts\python.exe -m src.pipeline --image dataset/images/receipt_002.png
+.\.venv\Scripts\python.exe -m src.pipeline --image nebula_dataset/images/receipt_16.jpg
 ```
 
 ### Run Automated Tests (`pytest`)
@@ -91,5 +91,5 @@ Run on a single receipt image:
 
 ## Important Rules
 - Do **not** commit real personal or payment receipts to this repository.
-- Never modify original images inside `dataset/images/`.
+- Never modify original images inside `nebula_dataset/images/`.
 - Missing or unreadable fields must be represented as `null`, never invented.

@@ -1,0 +1,13 @@
+{
+  "source": "SROIE",
+  "source_row_id": 30,
+  "category": "modified",
+  "entities": {
+    "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "date": "05 MAR 2018",
+    "address": "12, JALAN TAMPOI 7/4,KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR",
+    "total": "$8.20"
+  },
+  "words": "['UNIHAKKA INTERNATIONAL SDN BHD' '05 MAR 2018 18:24' '(867388-U)' '12'\n 'TAMPOI' 'TAX INVOICE' 'INVOICE # : OR18030502160349' 'ITEM' 'QTY'\n 'TOTAL' 'SR 100100000060- 4 VEGE' '$5.50' '$5.50' 'SR 100100000006- PORK'\n '$2.70' '1' '$2.70' 'TOTAL AMOUNT: $8.20' 'GST @6%: $0.46'\n 'NETT TOTAL: $8.20' 'PAYMENT MODE' 'AMOUNT' 'CASH' '$8.20' 'CHANGE'\n '$0.00' 'GST SUMMARY' 'AMOUNT($)' 'TAX($)' 'SR = GST @6%' '7.74' '0.46'\n 'GST REG #000656195584' 'BAR WANG RICE@PERMAS JAYA'\n '(PRICE INCLUSIVE OF GST)' 'THANK YOU & COME AGAIN!'\n 'LIKE AND FOLLOW US ON FACEBOOK!' 'FACEBOOK.COM/BARWANGRICE' '1']",
+  "bboxes": "[array([351, 356, 643, 373]) array([444, 374, 550, 388])\n array([464, 392, 532, 408]) array([372, 409, 622, 426])\n array([401, 428, 591, 444]) array([455, 446, 537, 459])\n array([337, 462, 517, 476]) array([336, 488, 362, 500])\n array([438, 489, 460, 503]) array([624, 489, 657, 502])\n array([337, 509, 491, 524]) array([336, 527, 369, 541])\n array([620, 530, 654, 543]) array([336, 554, 476, 568])\n array([336, 574, 369, 588]) array([437, 575, 444, 589])\n array([619, 577, 653, 592]) array([537, 608, 652, 622])\n array([552, 626, 654, 642]) array([558, 645, 652, 659])\n array([335, 668, 420, 684]) array([605, 670, 652, 685])\n array([334, 689, 372, 701]) array([617, 690, 651, 705])\n array([334, 707, 380, 722]) array([618, 708, 651, 723])\n array([333, 752, 407, 764]) array([496, 753, 546, 766])\n array([618, 754, 651, 767]) array([332, 770, 409, 784])\n array([525, 774, 547, 785]) array([628, 774, 650, 786])\n array([414, 798, 567, 813]) array([387, 816, 593, 833])\n array([421, 833, 558, 851]) array([413, 852, 564, 869])\n array([395, 871, 582, 884]) array([407, 889, 573, 905])\n array([438, 530, 445, 542])]"
+}

@@ -13,7 +13,7 @@ from src.ocr import extract_text_from_image
 from src.preprocess import preprocess_receipt
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_IMAGES_DIR = REPO_ROOT / "dataset" / "images"
+DEFAULT_IMAGES_DIR = REPO_ROOT / "nebula_dataset" / "images"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs" / "preprocessed"
 SUPPORTED_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 

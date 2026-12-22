@@ -1,0 +1,13 @@
+{
+  "source": "SROIE",
+  "source_row_id": 396,
+  "category": "difficult",
+  "entities": {
+    "company": "FOUR QUARTERS SDN BHD",
+    "date": "06/07/16",
+    "address": "NO.128G JLN SS21/35 DAMANSARA UTAMA PETALING JAYA 47400 SELANGOR",
+    "total": "43.90"
+  },
+  "words": "['A PIE THING' 'FOUR QUARTERS SDN BHD (1079369-P)' 'NO.128G JLN SS21/35'\n 'DAMANSARA UTAMA PETALING JAYA' '47400 SELANGOR' 'GST NO : 001716617216'\n 'TAX INVOICE' 'ORDERNO#1106368' 'CASHIER : ALEX' '06/07/16' '1' '1' '1'\n 'SMORES PIE' 'CHOCOLATE MINT PIE' 'THE MASHACRE + SODA'\n 'SET: CHICKEN+MUSHROOM P' 'SET: LEMON LIME SODA' '10.50' '12.50' '20.90'\n 'SR' 'SR' 'SR' 'SR' 'SR' 'SUBTOTAL:' 'TOTAL:' 'TOTAL (EXCLUDING GST)'\n '6%GST' '43.90' '43.90' '41.42' '2.48' 'PAYMENT DETAILS' 'CASH'\n 'CASH CHANGE' '100.00' '56.10' '06/07/16 13:54 #001-1105624#' 'ALEX'\n 'GST SUMMARY' 'AMOUNT(RM)' 'TAX(RM)' 'SR' '(@6%)' '41.42' '2.48'\n 'FOLLOW US ON FACEBOOK' '& TWITTER @APIETHING']",
+  "bboxes": "[array([379, 265, 582, 303]) array([172, 310, 757, 351])\n array([288, 354, 643, 396]) array([209, 400, 727, 438])\n array([336, 442, 598, 482]) array([277, 488, 665, 525])\n array([362, 533, 560, 572]) array([ 37, 622, 320, 659])\n array([ 41, 666, 295, 704]) array([605, 619, 754, 659])\n array([ 46, 755,  66, 790]) array([ 47, 801,  65, 839])\n array([ 45, 844,  64, 880]) array([133, 755, 313, 793])\n array([121, 796, 464, 838]) array([132, 841, 473, 881])\n array([131, 889, 541, 926]) array([131, 932, 487, 972])\n array([597, 757, 683, 791]) array([589, 799, 687, 841])\n array([590, 844, 684, 882]) array([713, 752, 762, 792])\n array([708, 801, 762, 836]) array([716, 843, 754, 882])\n array([680, 889, 719, 924]) array([677, 932, 718, 971])\n array([  40, 1020,  204, 1058]) array([  43, 1109,  248, 1176])\n array([  39, 1178,  416, 1220]) array([  41, 1221,  132, 1259])\n array([ 658, 1021,  761, 1058]) array([ 569, 1110,  758, 1175])\n array([ 659, 1180,  755, 1220]) array([ 673, 1224,  757, 1261])\n array([ 235, 1355,  504, 1391]) array([  38, 1398,  116, 1436])\n array([  40, 1441,  246, 1485]) array([ 645, 1400,  757, 1437])\n array([ 661, 1442,  757, 1482]) array([  37, 1526,  542, 1570])\n array([  37, 1575,  119, 1612]) array([  36, 1708,  244, 1745])\n array([ 339, 1707,  521, 1744]) array([ 624, 1705,  750, 1746])\n array([  40, 1752,   84, 1789]) array([ 220, 1751,  309, 1792])\n array([ 428, 1751,  525, 1788]) array([ 676, 1750,  754, 1789])\n array([ 182, 1921,  752, 1968]) array([ 290, 1970,  648, 2011])]"
+}

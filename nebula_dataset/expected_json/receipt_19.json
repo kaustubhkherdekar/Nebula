@@ -1,0 +1,13 @@
+{
+  "source": "SROIE",
+  "source_row_id": 259,
+  "category": "modified",
+  "entities": {
+    "company": "99 SPEED MART S/B",
+    "date": "05-05-17",
+    "address": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1313-SUBANG BESTARI",
+    "total": "42.35"
+  },
+  "words": "['99 SPEED MART S/B (519537-X)' 'LOT P.T. 2811' 'TAMAN BERKELEY'\n '41150 KLANG' '1313-SUBANG BESTARI' 'GST ID. NO : 000181747712'\n 'INVOICE NO : 18023/103/T0052' '02:49PM' '565287' '05-05-17'\n '2832 AH HUAT WHT. COFFEE GO' '9500 MASSIMO WHEAT GERM 400'\n '2022 CADBURY CHOCOLATE DAIL' '066 MILD FUZE 3IN1 ORIGINAL'\n '384 MISTER POTATO TOMATO 16' 'RM12.65 S' 'RM2.39 S' 'RM9.65 S'\n 'RM13.65 S' 'RM3.99 S' 'THANK YOU. PLEASE COME AGAIN'\n 'KEEP THE INVOICE FOR APPLICABLE RETURNS' 'POSTED' '2.41' '39.92'\n 'TOTAL SALES (INCLUSIVE GST) RM' 'ROUNDING ADJUSTMENT RM' 'ROUNDING RM'\n 'CREDIT RM' 'CHANGE RM' '42.33' '.02' '42.35' '42.35' '.00' 'GST SUMMARY'\n 'AMOUNT(RM)' 'TAX(RM)' 'S = 6%']",
+  "bboxes": "[array([141, 288, 537, 320]) array([153, 325, 539, 360])\n array([239, 366, 441, 397]) array([197, 407, 498, 441])\n array([208, 444, 482, 474]) array([167, 483, 529, 514])\n array([150, 562, 553, 592]) array([ 70, 644, 173, 673])\n array([309, 643, 400, 673]) array([524, 641, 640, 669])\n array([ 68, 723, 453, 751]) array([ 65, 760, 454, 789])\n array([ 69, 798, 454, 828]) array([ 68, 839, 450, 866])\n array([ 71, 874, 453, 906]) array([508, 721, 639, 749])\n array([521, 758, 636, 785]) array([524, 798, 639, 826])\n array([506, 837, 636, 864]) array([522, 876, 639, 903])\n array([ 140, 1346,  539, 1379]) array([  66, 1384,  622, 1419])\n array([ 133, 1307,  363, 1376]) array([ 563, 1225,  621, 1256])\n array([ 363, 1228,  437, 1256]) array([ 71, 955, 496, 986])\n array([ 181,  994,  494, 1027]) array([ 340, 1033,  497, 1067])\n array([ 365, 1070,  495, 1101]) array([ 368, 1110,  498, 1139])\n array([539, 954, 610, 981]) array([ 563,  993,  609, 1020])\n array([ 538, 1033,  609, 1060]) array([ 535, 1071,  608, 1097])\n array([ 567, 1111,  610, 1137]) array([  69, 1191,  227, 1225])\n array([ 296, 1190,  436, 1217]) array([ 524, 1188,  622, 1217])\n array([  69, 1231,  154, 1258])]"
+}

@@ -1,0 +1,13 @@
+{
+  "source": "SROIE",
+  "source_row_id": 3,
+  "category": "clean",
+  "entities": {
+    "company": "YONGFATT ENTERPRISE",
+    "date": "25/12/2018",
+    "address": "NO 122.124. JALAN DEDAP 13 81100 JOHOR BAHRU",
+    "total": "80.90"
+  },
+  "words": "['TAN WOON YANN' 'YONGFATT ENTERPRISE' '(JM0517726)'\n 'NO 122.124 JALAN DEDAP 13' '81100 JOHOR BAHRU' 'TEL 07-3523888'\n 'GST ID: 000849813504' 'SIMPLIFIED TAX INVOICE' 'CASH' 'DOC NO'\n 'CS00031663' 'DATE' '25/12/2018' 'CASHIER' 'USER' 'TIME' '12 31 00'\n 'SALESPERSON' 'REF.' 'ITEM' 'QTY' 'S/PRICE' 'AMOUNT' 'TAX' 'E8318' '1'\n '80.91' '80.91' 'SR' 'ELEGANT SCHTR BAG 15' 'TOTAL QTY' '1' '80.91'\n 'TOTAL SALES (EXCLUDING GST) :' '80.91' 'DISCOUNT :' '0.00' 'TOTAL GST :'\n '0.00' 'ROUNDING' '-0.01' 'TOTAL SALES (INCLUSIVE OF GST) :' '80.90'\n 'CASH :' '100.00' 'CHANGE :' '19.10' 'GST SUMMARY' 'TAX CODE' '%'\n 'AMT (RM)' 'TAX (RM)' 'SR' '0' '80.91' '0.00' 'TOTAL :' '80.91' '0.00'\n 'GOODS SOLD ARE NOT REFUNDABLE ONLY']",
+  "bboxes": "[array([ 96,  41, 353,  79]) array([ 88, 107, 366, 133])\n array([171, 137, 280, 155]) array([104, 162, 347, 179])\n array([136, 184, 316, 198]) array([157, 220, 295, 238])\n array([135, 252, 320, 269]) array([112, 277, 349, 296])\n array([ 18, 316,  66, 333]) array([ 19, 343,  78, 360])\n array([141, 337, 251, 358]) array([276, 341, 312, 359])\n array([329, 341, 415, 358]) array([ 18, 369,  79, 386])\n array([143, 368, 191, 383]) array([276, 365, 313, 382])\n array([334, 367, 395, 383]) array([ 19, 393, 114, 412])\n array([275, 392, 306, 410]) array([ 20, 439,  53, 454])\n array([170, 437, 197, 457]) array([232, 435, 287, 454])\n array([313, 438, 378, 453]) array([398, 438, 426, 454])\n array([ 21, 462,  69, 478]) array([172, 457, 194, 475])\n array([234, 459, 286, 477]) array([328, 457, 380, 480])\n array([395, 459, 428, 478]) array([ 21, 486, 231, 502])\n array([ 65, 509, 133, 528]) array([175, 509, 192, 524])\n array([329, 509, 380, 528]) array([ 66, 546, 289, 562])\n array([334, 546, 375, 562]) array([207, 572, 290, 588])\n array([342, 572, 377, 588]) array([198, 599, 290, 616])\n array([336, 597, 385, 619]) array([202, 628, 273, 646])\n array([333, 626, 386, 646]) array([ 33, 658, 290, 676])\n array([331, 653, 383, 674]) array([227, 687, 292, 705])\n array([326, 689, 377, 703]) array([211, 712, 290, 731])\n array([335, 713, 378, 729]) array([ 50, 762, 187, 778])\n array([ 55, 793, 132, 809]) array([174, 794, 188, 810])\n array([228, 793, 303, 811]) array([334, 792, 405, 810])\n array([ 55, 815,  80, 832]) array([168, 813, 191, 831])\n array([258, 814, 301, 831]) array([371, 815, 406, 829])\n array([140, 841, 206, 867]) array([256, 844, 301, 862])\n array([371, 847, 405, 863]) array([ 71, 895, 385, 909])]"
+}

@@ -1,0 +1,13 @@
+{
+  "source": "SROIE",
+  "source_row_id": 237,
+  "category": "modified",
+  "entities": {
+    "company": "B & BEST RESTAURANT",
+    "date": "10/02/2017",
+    "address": "NO.12,JALAN SS4C/5,PETALING JAYA SELANGOR DARUL EHSAN",
+    "total": "7.40"
+  },
+  "words": "['B & BEST RESTAURANT' '(001610235-P)' 'GST NO. : 001800839168' 'NO.12'\n 'SELANGOR DARUL EHSAN' 'TEL : 012-2060 778' '**TAX INVOICE**'\n 'BILL NO: 00118887 / POS01' 'BIZDATE: 10/02/2017' 'CASHIER: MANAGER'\n 'PRINTED: 10/02/2017 01:09:47 PM' 'RM' '1' 'FISHBALL NOODLE' '7.00' '1'\n 'SUB TOTAL' '7.00' 'GST 6%' '0.42' 'ROUNDING ADJ' '-0.02' 'NET TOTAL'\n '7.40' 'CASH' '7.40' 'CHANGE' '0.00' 'THANK YOU...PLEASE COME AGAIN...'\n 'HTTPS://M.FACEBOOK.COM/B-BEST-RESTAURANT' 'ALL ITEM WILL BE CHARGES GST']",
+  "bboxes": "[array([105, 268, 648, 303]) array([263, 307, 449, 340])\n array([206, 343, 523, 374]) array([132, 377, 595, 409])\n array([217, 414, 510, 442]) array([230, 446, 493, 478])\n array([251, 482, 464, 518]) array([ 22, 554, 375, 583])\n array([ 19, 587, 292, 620]) array([ 22, 625, 246, 653])\n array([ 21, 659, 467, 691]) array([672, 653, 709, 685])\n array([ 25, 729,  40, 758]) array([164, 729, 384, 758])\n array([646, 726, 710, 756]) array([ 23, 802,  41, 829])\n array([ 58, 799, 197, 828]) array([646, 793, 711, 827])\n array([ 64, 834, 155, 861]) array([646, 831, 708, 860])\n array([ 63, 866, 237, 898]) array([624, 864, 709, 893])\n array([ 61, 963, 193, 993]) array([639, 941, 708, 990])\n array([  64,  995,  125, 1027]) array([ 641,  992,  712, 1024])\n array([  63, 1051,  156, 1082]) array([ 645, 1028,  710, 1082])\n array([ 132, 1156,  595, 1186]) array([  73, 1191,  653, 1219])\n array([ 163, 1222,  563, 1254])]"
+}

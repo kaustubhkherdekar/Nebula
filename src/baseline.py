@@ -9,7 +9,7 @@ from src.extractor import extract_receipt_fields
 from src.ocr import run_baseline_ocr
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_IMAGES_DIR = REPO_ROOT / "dataset" / "images"
+DEFAULT_IMAGES_DIR = REPO_ROOT / "nebula_dataset" / "images"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs" / "baseline"
 SUPPORTED_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 

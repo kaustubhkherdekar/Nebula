@@ -1,4 +1,4 @@
-"""Tests verifying dataset JSONs and Pydantic models against receipt_schema.json."""
+"""Tests verifying nebula_dataset JSONs and Pydantic models against receipt_schema.json."""
 
 from __future__ import annotations
 
@@ -8,31 +8,32 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
+from src.evaluate import normalize_expected_record
 from src.schema import ReceiptData, load_json_schema
-from src.validator import validate_receipt_consistency
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_DIR = REPO_ROOT / "dataset" / "expected"
-IMAGES_DIR = REPO_ROOT / "dataset" / "images"
+EXPECTED_DIR = REPO_ROOT / "nebula_dataset" / "expected_json"
+IMAGES_DIR = REPO_ROOT / "nebula_dataset" / "images"
 
 
-def test_expected_dataset_matches_schema_and_images() -> None:
+def test_expected_dataset_normalizes_to_schema_and_has_images() -> None:
     schema = load_json_schema()
-    required_keys = set(schema["required"])
-    item_required_keys = set(schema["properties"]["items"]["items"]["required"])
+    assert "merchant_name" in schema["required"]
+    assert "total" in schema["required"]
 
     expected_files = sorted(EXPECTED_DIR.glob("*.json"))
-    assert len(expected_files) >= 5
+    assert len(expected_files) == 20
 
     for exp_path in expected_files:
         raw = json.loads(exp_path.read_text(encoding="utf-8"))
-        assert set(raw.keys()) == required_keys
-        for item in raw["items"]:
-            assert set(item.keys()) == item_required_keys
+        normalized, eval_fields, category, _ = normalize_expected_record(raw)
+        assert category in {"clean", "difficult", "modified"}
+        assert eval_fields == ["merchant_name", "store_address", "date", "total"]
 
-        parsed = ReceiptData.model_validate(raw)
-        validation = validate_receipt_consistency(parsed)
-        assert validation.is_consistent, f"{exp_path.name} failed math check: {validation.issues}"
+        parsed = ReceiptData.model_validate(normalized)
+        assert parsed.merchant_name is not None
+        assert parsed.date is not None
+        assert parsed.total is not None
 
         matching_images = [
             IMAGES_DIR / f"{exp_path.stem}{ext}" for ext in (".png", ".jpg", ".jpeg")

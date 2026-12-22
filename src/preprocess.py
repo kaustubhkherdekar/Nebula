@@ -17,17 +17,29 @@ def to_grayscale(image: np.ndarray) -> np.ndarray:
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 
+def resize_for_ocr(gray: np.ndarray, min_width: int = 1400, max_width: int = 2000) -> np.ndarray:
+    """Normalize receipt width into an OCR-friendly range (upscale small, downscale huge)."""
+    height, width = gray.shape[:2]
+    if width < min_width:
+        scale = min_width / float(width)
+        return cv2.resize(
+            gray,
+            (int(round(width * scale)), int(round(height * scale))),
+            interpolation=cv2.INTER_CUBIC,
+        )
+    if width > max_width:
+        scale = max_width / float(width)
+        return cv2.resize(
+            gray,
+            (int(round(width * scale)), int(round(height * scale))),
+            interpolation=cv2.INTER_AREA,
+        )
+    return gray
+
+
 def upscale_if_small(gray: np.ndarray, target_width: int = 1400) -> np.ndarray:
     """Upscale low/medium-width receipts with cubic interpolation for sharper OCR."""
-    height, width = gray.shape[:2]
-    if width >= target_width:
-        return gray
-    scale = target_width / float(width)
-    return cv2.resize(
-        gray,
-        (int(round(width * scale)), int(round(height * scale))),
-        interpolation=cv2.INTER_CUBIC,
-    )
+    return resize_for_ocr(gray, min_width=target_width, max_width=2000)
 
 
 def normalize_illumination(gray: np.ndarray) -> np.ndarray:
@@ -35,19 +47,40 @@ def normalize_illumination(gray: np.ndarray) -> np.ndarray:
     # Large Gaussian blur estimates the slow-varying paper brightness / shadow.
     kernel_size = max(51, (min(gray.shape[:2]) // 10) | 1)
     background = cv2.GaussianBlur(gray, (kernel_size, kernel_size), 0)
-    normalized = cv2.divide(gray, background, scale=255)
+    # Guard against near-zero dark scanner borders causing division artifacts.
+    safe_bg = np.maximum(background, 16)
+    normalized = cv2.divide(gray, safe_bg, scale=255)
     return normalized
 
 
+def stretch_interior_contrast(gray: np.ndarray) -> np.ndarray:
+    """Boost faint thermal/dot-matrix ink using interior percentiles (ignoring dark borders)."""
+    h, w = gray.shape[:2]
+    mh, mw = int(h * 0.05), int(w * 0.05)
+    interior = gray[mh : h - mh, mw : w - mw] if (h > 40 and w > 40) else gray
+    p_low, p_high = np.percentile(interior, (1, 80))
+    if p_high <= p_low + 10:
+        return gray
+    stretched = (gray.astype(np.float32) - float(p_low)) * (255.0 / float(p_high - p_low))
+    return np.clip(stretched, 0, 255).astype(np.uint8)
+
+
 def denoise_image(gray: np.ndarray) -> np.ndarray:
-    """Reduce sensor/paper grain while keeping text edges sharp."""
-    return cv2.fastNlMeansDenoising(gray, None, h=10, templateWindowSize=7, searchWindowSize=21)
+    """Gently reduce paper/sensor grain while preserving thin faint receipt strokes."""
+    return cv2.fastNlMeansDenoising(gray, None, h=5, templateWindowSize=7, searchWindowSize=21)
 
 
 def binarize_image(gray: np.ndarray) -> np.ndarray:
-    """Convert illumination-normalized grayscale text into crisp black-on-white."""
-    _, binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    return binary
+    """Convert grayscale text into black-on-white using local adaptive thresholding."""
+    block_size = max(31, (min(gray.shape[:2]) // 35) | 1)
+    return cv2.adaptiveThreshold(
+        gray,
+        255,
+        cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY,
+        block_size,
+        12,
+    )
 
 
 def _rotate_image(image: np.ndarray, angle: float, border_value: int = 255) -> np.ndarray:
@@ -65,18 +98,22 @@ def _rotate_image(image: np.ndarray, angle: float, border_value: int = 255) -> n
     )
 
 
-def estimate_skew_angle(binary: np.ndarray, max_angle: float = 8.0) -> float:
+def estimate_skew_angle(binary: np.ndarray, max_angle: float = 15.0) -> float:
     """Estimate receipt tilt angle (degrees) via horizontal projection variance.
 
     Text lines form sharp horizontal peaks/valleys when perfectly level,
     so the variance of row sums is maximized at the true deskew angle.
     """
-    # Downsample for fast, robust angle search and invert so text pixels are bright.
+    # Crop outer 5% margin to prevent dark scanner borders from biasing skew estimation.
     h, w = binary.shape[:2]
-    scale = min(1.0, 600.0 / float(max(h, w)))
+    mh, mw = int(h * 0.05), int(w * 0.05)
+    cropped = binary[mh : h - mh, mw : w - mw] if (h > 40 and w > 40) else binary
+
+    ch, cw = cropped.shape[:2]
+    scale = min(1.0, 600.0 / float(max(ch, cw)))
     small = cv2.resize(
-        binary,
-        (max(1, int(w * scale)), max(1, int(h * scale))),
+        cropped,
+        (max(1, int(cw * scale)), max(1, int(ch * scale))),
         interpolation=cv2.INTER_AREA,
     )
     inverted = (255 - small).astype(np.float32)
@@ -97,66 +134,19 @@ def estimate_skew_angle(binary: np.ndarray, max_angle: float = 8.0) -> float:
     return round(float(best_angle), 2)
 
 
-def deskew_image(binary: np.ndarray, min_angle_threshold: float = 0.25) -> tuple[np.ndarray, float]:
-    """Straighten a tilted binary receipt image; skip tiny negligible angles."""
-    angle = estimate_skew_angle(binary)
+def deskew_image(
+    image: np.ndarray,
+    *,
+    binary_for_angle: np.ndarray | None = None,
+    min_angle_threshold: float = 0.25,
+) -> tuple[np.ndarray, float]:
+    """Straighten a tilted receipt image; skip tiny negligible angles."""
+    ref = binary_for_angle if binary_for_angle is not None else image
+    angle = estimate_skew_angle(ref)
     if abs(angle) < min_angle_threshold:
-        return binary, 0.0
-    rotated = _rotate_image(binary, angle, border_value=255)
-    # Re-threshold lightly after cubic rotation to keep strokes crisp.
-    _, crisp = cv2.threshold(rotated, 180, 255, cv2.THRESH_BINARY)
-    return crisp, angle
-
-
-def remove_horizontal_rules(binary: np.ndarray) -> np.ndarray:
-    """Erase horizontal separator lines (----, ====, ____) that confuse OCR line grouping.
-
-    Detects rows made of wide solid rules or dense runs of flat dash-like strokes
-    spanning a significant fraction of the receipt width, leaving text, decimals,
-    and standalone minus signs/hyphens untouched.
-    """
-    h, w = binary.shape[:2]
-    inv = 255 - binary
-    num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(inv, connectivity=8)
-
-    # Track flat dash-like components grouped by vertical center band.
-    max_rule_height = max(12, int(h * 0.015))
-    band_size = max(10, int(h * 0.012))
-    band_widths: dict[int, int] = {}
-    band_labels: dict[int, list[int]] = {}
-    to_erase: set[int] = set()
-
-    for label in range(1, num_labels):
-        _, top, comp_w, comp_h, _ = stats[label]
-        if comp_h == 0 or comp_h > max_rule_height:
-            continue
-
-        # Single long solid horizontal rule.
-        if comp_w >= w * 0.25:
-            to_erase.add(label)
-            continue
-
-        # Flat dash / equals segment.
-        aspect = comp_w / float(comp_h)
-        if comp_w >= 8 and aspect >= 1.5:
-            band = (top + comp_h // 2) // band_size
-            band_widths[band] = band_widths.get(band, 0) + comp_w
-            band_labels.setdefault(band, []).append(label)
-
-    # Only erase bands that look like full-width horizontal separators (>= 30% ink width
-    # and at least 5 repeated dash segments).
-    for band, total_w in band_widths.items():
-        members = band_labels[band]
-        if len(members) >= 5 and total_w >= w * 0.30:
-            to_erase.update(members)
-
-    if not to_erase:
-        return binary
-
-    cleaned = binary.copy()
-    mask = np.isin(labels, list(to_erase))
-    cleaned[mask] = 255
-    return cleaned
+        return image, 0.0
+    rotated = _rotate_image(image, angle, border_value=255)
+    return rotated, angle
 
 
 def add_white_border(image: np.ndarray, padding: int = 24) -> np.ndarray:
@@ -173,9 +163,11 @@ def add_white_border(image: np.ndarray, padding: int = 24) -> np.ndarray:
 
 
 def preprocess_receipt(image_path: Path) -> tuple[np.ndarray, float]:
-    """Run the full OpenCV cleanup pipeline on a receipt image file.
+    """Run the OpenCV cleanup pipeline on a receipt image file.
 
-    Returns (cleaned_binary_image, detected_skew_angle_degrees).
+    Preserves anti-aliased grayscale ink (ideal for Tesseract LSTM) after
+    resizing, illumination normalization, interior contrast stretching, and deskewing.
+    Returns (cleaned_grayscale_image, detected_skew_angle_degrees).
     Never modifies the original image on disk.
     """
     raw = cv2.imread(str(image_path))
@@ -183,11 +175,10 @@ def preprocess_receipt(image_path: Path) -> tuple[np.ndarray, float]:
         raise ValueError(f"Could not read image: {image_path}")
 
     gray = to_grayscale(raw)
-    upscaled = upscale_if_small(gray, target_width=1400)
-    even_light = normalize_illumination(upscaled)
-    denoised = denoise_image(even_light)
-    binary = binarize_image(denoised)
-    deskewed, angle = deskew_image(binary)
-    no_rules = remove_horizontal_rules(deskewed)
-    cleaned = add_white_border(no_rules, padding=24)
+    resized = resize_for_ocr(gray, min_width=1400, max_width=2000)
+    even_light = normalize_illumination(resized)
+    contrasted = stretch_interior_contrast(even_light)
+    binary_mask = binarize_image(contrasted)
+    deskewed, angle = deskew_image(contrasted, binary_for_angle=binary_mask)
+    cleaned = add_white_border(deskewed, padding=24)
     return cleaned, angle

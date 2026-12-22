@@ -1,0 +1,13 @@
+{
+  "source": "SROIE",
+  "source_row_id": 2,
+  "category": "clean",
+  "entities": {
+    "company": "MR D.I.Y. (JOHOR) SDN BHD",
+    "date": "12-01-19",
+    "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR (MR DIY TESCO TERBAU)",
+    "total": "33.90"
+  },
+  "words": "['TAN WOON YANN' 'MR D.T.Y. (JOHOR) SDN BHD' '(CO.REG : 933109-X)'\n 'LOT 1851-A & 1851-B' 'KAWASAN PERINDUSTRIAN BALAKONG'\n '43300 SERI KEMBANGAN' '(MR DIY TESCO TERBAU)' '-INVOICE-'\n 'CHOPPING BOARD 35.5X25.5CM 803M#' 'EZ10HD05 - 24' '8970669' '1' 'X'\n '19.00' '19.00' 'AIR PRESSURE SPRAYER SX-575-1 1.5L' 'HC03-7 - 15'\n '9066468' '1' 'X' '8.02' '8.02' 'WAXCO WINDSHILED CLEANER 120ML'\n 'WA14-3A - 48' '9557031100236' '1' 'X' '3.02' '3.02'\n 'BOPP TAPE 48MM*100M CLEAR' 'FZ-04 - 36' '6935818350846' '1' 'X' '3.88'\n '3.88' 'ITEM(S) : 4' 'QTY(S) : 4' 'TOTAL' 'RM 33.92'\n 'ROUNDING ADJUSTMENT' '-RM 0.02' 'TOTAL ROUNDED' 'RM 33.90' 'CASH'\n 'RM 50.00' 'CHANGE' 'RM 16.10' '12-01-19 21:13 SH01 ZK09' 'T4 R000027830'\n 'OPERATOR TRAINEE CASHIER' 'EXCHANGE ARE ALLOWED WITHIN'\n '7 DAYS WITH RECEIPT.' 'STRICTLY NO CASH REFUND.']",
+  "bboxes": "[array([119,  47, 367,  80]) array([ 93, 161, 352, 183])\n array([137, 185, 320, 204]) array([ 49, 201, 391, 227])\n array([ 60, 228, 382, 246]) array([ 70, 249, 384, 267])\n array([116, 268, 331, 289]) array([176, 290, 268, 308])\n array([ 14, 328, 358, 351]) array([ 16, 349, 158, 372])\n array([ 20, 371,  95, 393]) array([249, 373, 259, 393])\n array([266, 376, 282, 393]) array([290, 374, 343, 395])\n array([358, 375, 412, 396]) array([ 15, 394, 371, 417])\n array([ 17, 413, 136, 436]) array([ 14, 436,  93, 456])\n array([245, 438, 258, 458]) array([265, 437, 282, 460])\n array([296, 439, 343, 459]) array([364, 436, 413, 460])\n array([ 17, 457, 332, 479]) array([ 15, 477, 146, 497])\n array([ 18, 501, 159, 521]) array([245, 498, 259, 522])\n array([267, 502, 283, 518]) array([294, 502, 344, 523])\n array([368, 502, 412, 523]) array([ 16, 521, 278, 539])\n array([ 21, 542, 124, 559]) array([ 19, 563, 155, 583])\n array([245, 561, 256, 583]) array([265, 562, 282, 586])\n array([296, 561, 340, 589]) array([367, 563, 424, 586])\n array([ 21, 604, 132, 624]) array([329, 607, 431, 628])\n array([ 17, 643,  79, 665]) array([347, 650, 432, 668])\n array([ 16, 667, 216, 688]) array([345, 667, 436, 689])\n array([ 16, 688, 155, 711]) array([347, 688, 431, 712])\n array([ 16, 710,  62, 728]) array([343, 711, 435, 729])\n array([ 15, 730,  85, 754]) array([349, 733, 432, 753])\n array([ 22, 773, 269, 791]) array([297, 772, 431, 794])\n array([ 18, 794, 269, 812]) array([ 82, 835, 361, 855])\n array([122, 858, 325, 876]) array([101, 877, 347, 899])]"
+}

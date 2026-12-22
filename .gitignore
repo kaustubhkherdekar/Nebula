@@ -18,8 +18,8 @@ outputs/evaluation_report.json
 !outputs/preprocessed/.gitkeep
 
 # Keep dataset folders tracked even when empty
-!dataset/images/.gitkeep
-!dataset/expected/.gitkeep
+!nebula_dataset/images/.gitkeep
+!nebula_dataset/expected_json/.gitkeep
 
 # Editor & OS files
 .vscode/

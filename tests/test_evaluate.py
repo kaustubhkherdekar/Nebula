@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
 
 import pytest
 
-from src.evaluate import evaluate_all, score_receipt
+from src.evaluate import normalize_expected_record, score_receipt
+from src.ocr import resolve_tesseract_cmd
 from src.pipeline import run_full_pipeline
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -60,11 +60,31 @@ def test_score_receipt_case_insensitive_vs_strict() -> None:
     assert score["needs_review"] is False
 
 
-@pytest.mark.skipif(shutil.which("tesseract") is None, reason="Tesseract OCR not on PATH")
+def test_normalize_sroie_expected_record() -> None:
+    sroie_raw = {
+        "source": "SROIE",
+        "category": "modified",
+        "entities": {
+            "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+            "date": "05 MAR 2018",
+            "address": "12, JALAN TAMPOI 7/4",
+            "total": "$8.20",
+        },
+    }
+    expected, fields, category, has_items = normalize_expected_record(sroie_raw)
+    assert category == "modified"
+    assert has_items is False
+    assert fields == ["merchant_name", "store_address", "date", "total"]
+    assert expected["merchant_name"] == "UNIHAKKA INTERNATIONAL SDN BHD"
+    assert expected["date"] == "2018-03-05"
+    assert expected["total"] == 8.2
+
+
+@pytest.mark.skipif(resolve_tesseract_cmd() is None, reason="Tesseract OCR not installed")
 def test_end_to_end_pipeline_improves_over_baseline(tmp_path: Path) -> None:
     report = run_full_pipeline(
-        images_dir=REPO_ROOT / "dataset" / "images",
-        expected_dir=REPO_ROOT / "dataset" / "expected",
+        images_dir=REPO_ROOT / "nebula_dataset" / "images",
+        expected_dir=REPO_ROOT / "nebula_dataset" / "expected_json",
         baseline_dir=tmp_path / "baseline",
         preprocessed_dir=tmp_path / "preprocessed",
         report_path=tmp_path / "report.json",
@@ -72,6 +92,6 @@ def test_end_to_end_pipeline_improves_over_baseline(tmp_path: Path) -> None:
     assert report is not None
     b = report["summary"]["baseline"]
     p = report["summary"]["preprocessed"]
+    assert p["receipts"] == 20
     assert p["scalar_normalized_accuracy_pct"] > b["scalar_normalized_accuracy_pct"]
-    assert p["item_exact_accuracy_pct"] > b["item_exact_accuracy_pct"]
     assert (tmp_path / "report.json").exists()

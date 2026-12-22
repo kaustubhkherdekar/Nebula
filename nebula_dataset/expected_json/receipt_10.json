@@ -1,0 +1,13 @@
+{
+  "source": "SROIE",
+  "source_row_id": 385,
+  "category": "difficult",
+  "entities": {
+    "company": "99 SPEED MART S/B",
+    "date": "05-12-16",
+    "address": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1558-TMN PUSAT KEPONG",
+    "total": "15.90"
+  },
+  "words": "['99 SPEED MART S/B (519537-X)' 'LOT P.T. 2811' 'TAMAN BERKELEY'\n '41150 KLANG' '1558-TMN PUSAT KEPONG' 'GST ID. NO : 000181747712'\n 'INVOICE NO : 17872/102/T0476' '08:53PM' '561781' '05-12-16'\n '5386 STAR BRAND GARBAGE BAG' 'RM15.90 S' '@3 X RM 5.30'\n 'TOTAL SALES (INCLUSIVE GST) RM' '15.90' 'CASH RM' 'CHANGE RM' '51.00'\n '35.10' 'GST SUMMARY' 'S = 6%' 'AMOUNT(RM)' '15.00' 'TAX(RM)' '.90'\n 'THANK YOU. PLEASE COME AGAIN' 'KEEP THE INVOICE FOR APPLICABLE RETURNS']",
+  "bboxes": "[array([175, 345, 671, 383]) array([193, 388, 669, 435])\n array([300, 441, 549, 481]) array([247, 494, 623, 534])\n array([237, 542, 642, 586]) array([210, 592, 669, 634])\n array([199, 696, 706, 735]) array([ 87, 790, 234, 840])\n array([389, 797, 498, 835]) array([654, 798, 802, 838])\n array([ 89, 894, 577, 933]) array([635, 896, 797, 937])\n array([123, 945, 343, 983]) array([  93, 1045,  625, 1080])\n array([ 673, 1043,  775, 1089]) array([ 497, 1093,  622, 1137])\n array([ 459, 1145,  625, 1185]) array([ 670, 1097,  766, 1133])\n array([ 671, 1143,  765, 1185]) array([  89, 1242,  295, 1290])\n array([  88, 1296,  201, 1333]) array([ 370, 1246,  557, 1283])\n array([ 461, 1295,  553, 1332]) array([ 655, 1248,  781, 1285])\n array([ 724, 1298,  785, 1339]) array([ 180, 1443,  683, 1490])\n array([  85, 1494,  792, 1540])]"
+}
